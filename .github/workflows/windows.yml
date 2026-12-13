@@ -32,6 +32,7 @@ jobs:
             mingw-w64-ucrt-x86_64-python
             mingw-w64-ucrt-x86_64-ntldd
             mingw-w64-ucrt-x86_64-nsis
+            mingw-w64-ucrt-x86_64-nlohmann-json
 
       - name: Build, test and package
         run: ./scripts/windows/build-installer.sh --tests
