@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+libmenuu/__init__.py
+libmenuu/core.py
+libmenuu/layout.py
+libmenuu/settings.py
+libmenuu.egg-info/PKG-INFO
+libmenuu.egg-info/SOURCES.txt
+libmenuu.egg-info/dependency_links.txt
+libmenuu.egg-info/top_level.txt

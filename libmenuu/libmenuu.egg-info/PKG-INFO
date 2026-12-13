@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: libmenuu
+Version: 0.1.0
+Summary: Python interface for Menuu
+Author-email: Jacob Nilsson <jacob@jacobnilsson.com>
+License-Expression: MIT
+Keywords: python,menuu,interface

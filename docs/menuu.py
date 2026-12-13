@@ -1,0 +1,510 @@
+
+
+
+
+
+from libmenuu import settings
+from libmenuu.settings import *
+from libmenuu import core
+
+
+
+
+settings = Settings(
+    window=Window(
+        position=WindowPosition.Center,
+        monitor=-1,
+        protocol=PreferredProtocol.Wayland,
+        border_size=0,
+        margin_vertical=0,
+        margin_horizontal=0,
+        padding_vertical=0,
+        padding_horizontal=0,
+        dimensions=Dimensions(
+            x=0,
+            y=0,
+            width=0
+        ),
+        center_width=1000,
+        grab_input=True,
+        enable_transparency=True
+    ),
+    x11=X11(
+        class_name='menuu',
+        dock_type=True,
+        managed=False,
+        xresources=True
+    ),
+    text=Text(
+        font='Comic Sans MS 12',
+        left_arrow='<',
+        right_arrow='>',
+        password='*',
+        prompt='',
+        pretext='',
+        input='',
+        normal_mode='Normal',
+        insert_mode='Insert',
+        regex_mode='Regex',
+        caps_lock_on='Caps Lock',
+        caps_lock_off='',
+        padding=0,
+        normal_item_padding=0,
+        selected_item_padding=0,
+        priority_item_padding=0
+    ),
+    appearance=Appearance(
+        color=AppearanceColor(
+            item=ColorItem(
+                normal_foreground='#bbbbbb',
+                normal_background='#110f1f',
+                normal_foreground_second='#bbbbbb',
+                normal_background_second='#110f1f',
+                selected_foreground='#110f1f',
+                selected_background='#8e93c2',
+                selected_foreground_second='#110f1f',
+                selected_background_second='#8e93c2',
+                marked_foreground='#110f1f',
+                marked_background='#8e93c2',
+                normal_foreground_priority='#bbbbbb',
+                normal_background_priority='#110f1f',
+                selected_foreground_priority='#110f1f',
+                selected_background_priority='#8e93c2',
+            ),
+            input=InputColor(
+                foreground='#eeeeee',
+                background='#110f1f',
+            ),
+            pretext=PretextColor(
+                foreground='#999888',
+                background='#110f1f',
+            ),
+            prompt=PromptColor(
+                foreground='#110f1f',
+                background='#c66e5b',
+            ),
+            left_arrow=LeftArrowColor(
+                foreground='#bbbbbb',
+                background='#110f1f',
+            ),
+            right_arrow=RightArrowColor(
+                foreground='#bbbbbb',
+                background='#110f1f',
+            ),
+            highlighting=HighlightColor(
+                normal_foreground='#ffffff',
+                normal_background='#000000',
+                selected_foreground='#ffffff',
+                selected_background='#000000',
+            ),
+            match_counter=MatchCounterColor(
+                foreground='#110f1f',
+                background='#eba62a',
+            ),
+            mode_indicator=ModeIndicatorColor(
+                foreground='#110f1f',
+                background='#92c94b',
+            ),
+            caps_lock_indicator=CapsLockIndicatorColor(
+                foreground='#110f1f',
+                background='#f8d3e6',
+            ),
+            caret=CaretColor(
+                foreground='#ffffff',
+                background='#110f1f',
+            ),
+            general=GeneralColor(
+                menu='#110f1f',
+                border='#8e93c2',
+            ),
+            sgr=[
+                '#20201d',
+                '#d73737',
+                '#60ac39',
+                '#cfb017',
+                '#6684e1',
+                '#b854d4',
+                '#1fad83',
+                '#a6a28c',
+                '#7d7a68',
+                '#d73737',
+                '#60ac39',
+                '#cfb017',
+                '#6684e1',
+                '#b854d4',
+                '#1fad83',
+                '#fefbec',
+            ]
+        ),
+        transparency=Transparency(
+            item=ItemTransparency(
+                normal_foreground=255,
+                normal_background=222,
+                normal_foreground_second=255,
+                normal_background_second=222,
+                selected_foreground=255,
+                selected_background=222,
+                selected_foreground_second=255,
+                selected_background_second=222,
+                marked_foreground=255,
+                marked_background=222,
+                normal_foreground_priority=255,
+                normal_background_priority=222,
+                selected_foreground_priority=255,
+                selected_background_priority=222,
+            ),
+            input=InputTransparency(
+                foreground=255,
+                background=222,
+            ),
+            pretext=PretextTransparency(
+                foreground=255,
+                background=222,
+            ),
+            prompt=PromptTransparency(
+                foreground=255,
+                background=222,
+            ),
+            left_arrow=LeftArrowTransparency(
+                foreground=255,
+                background=222,
+            ),
+            right_arrow=RightArrowTransparency(
+                foreground=255,
+                background=222,
+            ),
+            highlighting=HighlightTransparency(
+                normal_foreground=255,
+                normal_background=222,
+                selected_foreground=255,
+                selected_background=222,
+            ),
+            match_counter=MatchCounterTransparency(
+                foreground=255,
+                background=222,
+            ),
+            mode_indicator=ModeIndicatorTransparency(
+                foreground=255,
+                background=222,
+            ),
+            caps_lock_indicator=CapsLockIndicatorTransparency(
+                foreground=255,
+                background=222,
+            ),
+            caret=CaretTransparency(
+                foreground=255,
+                background=222,
+            ),
+            general=GeneralTransparency(
+                menu=222,
+                border=222,
+            )
+        ),
+        powerline=Powerline(
+            style=PowerlineStyling(
+                prompt_style=PowerlineStyle.HalfCircle,
+                match_counter_style=PowerlineStyle.HalfCircle,
+                mode_indicator_style=PowerlineStyle.HalfCircle,
+                caps_lock_indicator_style=PowerlineStyle.HalfCircle,
+                item_style=PowerlineStyle.HalfCircle,
+            ),
+            enable=PowerlineEnable(
+                prompt=True,
+                match_counter=True,
+                mode_indicator=True,
+                caps_lock_indicator=True,
+                item=True,
+            )
+        ),
+        line=Line(
+            item_position=ItemPosition.Bottom,
+            height=1,
+            lines=0,
+            columns=10,
+            minimum_lines=0,
+            indent_items_to_prompt=False,
+        ),
+        input=Input(
+            width=0.3,
+        ),
+        caret=Caret(
+            dimensions=CaretDimensions(
+                width=0,
+                height=0,
+                padding=0,
+            )
+        ),
+        color_items=True,
+        enable_sgr_sequences=True,
+    ),
+    behavior=Behavior(
+        display=Display(
+            sort=True,
+            preselected=0,
+        ),
+        matching=Matching(
+            case_sensitive=False,
+            fuzzy_matching=True,
+            regex_matching=False,
+        ),
+        permissions=Permissions(
+            mark=True,
+            typing=True,
+            password=False,
+        ),
+        output=Output(
+            print_index=False,
+            incremental=False,
+        ),
+        miscellaneous=Miscellaneous(
+            fast=True,
+            delimiters=' /?\\"&[]',
+            list_file='',
+            start_mode=Mode.Normal,
+            force_insert_mode=True,
+            scroll_distance=512,
+        ),
+        pango=Pango(
+            item=True,
+            prompt=True,
+            input=True,
+            pretext=True,
+            left_arrow=False,
+            right_arrow=False,
+            match_counter=False,
+            mode_indicator=False,
+            caps_lock_indicator=False,
+            password=False,
+        )
+    ),
+    history=History(
+        max_number_of_entries=64,
+        save_duplicates=False,
+    ),
+    image=Image(
+        dimensions=ImageDimensions(
+            width=200,
+            height=200,
+            gaps=0,
+        ),
+        position=ImagePosition.Top,
+        display_image=True,
+        display_icons=False,
+        cache=True,
+        max_size_to_cache=512,
+        resize_to_fit=True,
+    ),
+    filesystem=Filesystem(
+        paths=FilesystemPaths(
+            screenshot='%h/Screenshots/menuu-%d-%t.png',
+            image_cache_directory='default',
+        )
+    ),
+    keys=[
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Enter',
+            function='select_item',
+            argument=1),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Shift',
+            key='Enter',
+            function='select_item',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='Enter',
+            function='mark_item',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Tab',
+            function='complete',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='v',
+            function='paste',
+            argument=2),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Backspace',
+            function='backspace',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='Backspace',
+            function='delete_word',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl+Shift',
+            key='p',
+            function='set_profile',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='=',
+            function='set_image_size',
+            argument=10),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='-',
+            function='set_image_size',
+            argument=-10),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Up',
+            function='move_up',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Down',
+            function='move_down',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Left',
+            function='move_left',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Right',
+            function='move_right',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='u',
+            function='move_up',
+            argument=5),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='d',
+            function='move_down',
+            argument=5),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='h',
+            function='view_history',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='None',
+            key='Esc',
+            function='quit',
+            argument=0),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='p',
+            function='navigate_history',
+            argument=-1),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Ctrl',
+            key='n',
+            function='navigate_history',
+            argument=1),
+        Key(
+            mode=KeyMode.Any,
+            modifier='Shift',
+            key='m',
+            function='screenshot',
+            argument=0)
+    ],
+
+    mouse=[
+        Mouse(
+            click=ClickType.Input,
+            button=ButtonType.LeftClick,
+            function='clear',
+        ),
+        Mouse(
+            click=ClickType.Prompt,
+            button=ButtonType.LeftClick,
+            function='clear',
+        ),
+        Mouse(
+            click=ClickType.ModeIndicator,
+            button=ButtonType.LeftClick,
+            function='toggle_mode'
+        ),
+        Mouse(
+            click=ClickType.MatchCounter,
+            button=ButtonType.LeftClick,
+            function='view_history',
+        ),
+        Mouse(
+            click=ClickType.Item,
+            button=ButtonType.LeftClick,
+            function='select_hover',
+        ),
+        Mouse(
+            click=ClickType.Item,
+            button=ButtonType.RightClick,
+            function='mark_hover',
+        ),
+        Mouse(
+            click=ClickType.Any,
+            button=ButtonType.ScrollUp,
+            function='move_prev',
+        ),
+        Mouse(
+            click=ClickType.Any,
+            button=ButtonType.ScrollDown,
+            function='move_next'
+        ),
+    ]
+)
+
+import menuu
+from libmenuu.layout import *
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+menuu.set_layout(
+    Column(
+        Row(Prompt(), Input(grow=1), Items(when="lines==0"), MatchCount(), Mode(), Caps()),
+        Row(Image(), Items(lines=10), when="lines>0"),
+    )
+)
+
+
+core.load_settings(settings)
+
+
