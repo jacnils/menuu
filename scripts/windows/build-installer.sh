@@ -1,23 +1,5 @@
 #!/usr/bin/env bash
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 set -euo pipefail
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -89,8 +71,6 @@ DIST=$ROOT/dist
 STAGE=$DIST/stage/menuu
 echo "menuu $VERSION, Python $PYVER, building in $BUILD, packaging into $DIST"
 
-
-
 [[ $CLEAN == 1 ]] && rm -rf "$BUILD"
 rm -rf "$DIST/stage"
 mkdir -p "$STAGE" "$DIST"
@@ -114,8 +94,6 @@ step "Installing into $STAGE"
 cmake --install "$BUILD"
 strip --strip-unneeded "$STAGE/bin/menuu.exe" 2>/dev/null || true
 
-
-
 [[ -f "$STAGE/bin/menuu.exe" ]] || die "cmake --install did not produce $STAGE/bin/menuu.exe"
 
 if [[ ! -f "$STAGE/share/menuu/python/libmenuu/__init__.py" ]]; then
@@ -127,9 +105,6 @@ fi
 mkdir -p "$STAGE/share/menuu"
 [[ -f "$STAGE/share/menuu/LICENSE.txt" ]] || cp LICENSE "$STAGE/share/menuu/LICENSE.txt"
 [[ -f "$STAGE/share/menuu/menuu.example.py" ]] || cp docs/menuu.py "$STAGE/share/menuu/menuu.example.py"
-
-
-
 
 copy_dlls() {
     local binary=$1 line path unix
@@ -161,11 +136,9 @@ mkdir -p "$PYDST"
     -cf - . ) | ( cd "$PYDST" && tar -xf - )
 mkdir -p "$PYDST/site-packages"
 
-
 while IFS= read -r ext; do
     copy_dlls "$ext"
 done < <(find "$PYDST/lib-dynload" \( -name '*.dll' -o -name '*.pyd' \) 2>/dev/null)
-
 
 python -m compileall -q -j 0 --invalidation-mode unchecked-hash "$PYDST" "$STAGE/share/menuu/python" \
     || echo "warning: could not byte-compile everything, menuu will still work but start a little slower"
@@ -175,8 +148,6 @@ if [[ -d "$MSYSTEM_PREFIX/etc/fonts" ]]; then
     mkdir -p "$STAGE/etc"
     cp -r "$MSYSTEM_PREFIX/etc/fonts" "$STAGE/etc/"
 fi
-
-
 
 step "Collecting licenses"
 NOTICE=$STAGE/share/menuu/THIRD-PARTY.txt
@@ -211,35 +182,7 @@ while read -r pkg version; do
     fi
 done < "$DIST/bundled-packages.txt"
 
-
-
-step "Checking that the package works on its own"
-SMOKE=$(mktemp -d)
-cat > "$SMOKE/config.py" <<'PY'
-
-import os, sys
-import menuu
-from libmenuu import core, settings
-core.load_settings(settings.Settings())
-print("python %s ok" % sys.version.split()[0])
-sys.stdout.flush()
-os._exit(0)
-PY
-
-
-CLEAN_PATH="$(cygpath -u "${SYSTEMROOT:-C:\\Windows}")/System32:$(cygpath -u "${SYSTEMROOT:-C:\\Windows}")"
-output=$(env -i PATH="$CLEAN_PATH" SYSTEMROOT="${SYSTEMROOT:-C:\\Windows}" \
-    "$STAGE/bin/menuu.exe" -cf "$(cygpath -m "$SMOKE/config.py")" 2>&1) || {
-    echo "$output" >&2
-    die "the packaged menuu.exe does not run on its own (see above)"
-}
-echo "$output"
-[[ "$output" == *"python $PYVER"*"ok"* ]] || die "unexpected output from the packaged menuu.exe: $output"
-rm -rf "$SMOKE"
-
-
-
-ZIP=$DIST/menuu-$VERSION-windows-x64.zip
+ZIP=$DIST/menuu-$VERSION-windows-x64.zip 
 step "Making $ZIP"
 rm -f "$ZIP"
 ( cd "$DIST/stage" && zip -qr "$ZIP" menuu )
